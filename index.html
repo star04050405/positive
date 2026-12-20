@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>positive. 积极解读 · 七节课</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#FAF6EE;color:#2A2418;line-height:2;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px 80px}
+/* 封面 */
+.hero{padding:52px 0 20px;text-align:center}
+.sun{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,#F2C14E 55%,#E8A93D 70%,transparent 72%);box-shadow:0 0 0 8px #F5E3BC,0 0 0 9px #EAD9A8}
+.spot{font-size:.6rem;letter-spacing:.4em;color:#B89B62;font-family:Courier New,monospace}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px}
+h1 b{color:#E8A93D}
+.sub{font-size:.78rem;color:#7A6E56}
+.byline{font-size:.6rem;color:#A89468;font-family:Courier New,monospace;letter-spacing:.14em;margin-top:6px}
+.div{width:56px;height:2px;background:#E8A93D;margin:14px auto 0}
+.stats{display:flex;justify-content:center;gap:26px;margin-top:12px}
+.bdit .v{font-size:1.3rem;color:#E8A93D;font-weight:800}
+.bdit .k{font-size:.55rem;color:#A89468;letter-spacing:.2em}
+/* 目录 */
+.toc{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.tl{display:flex;align-items:center;gap:14px;background:#FFFDF8;border:1.5px solid #EFE6D4;border-radius:16px;padding:15px 16px;cursor:pointer;transition:.2s}
+.tl:active{transform:scale(.985)}
+.tl .no{font-size:1.3rem;font-weight:800;color:#EAD9A8;font-family:Courier New,monospace;min-width:34px}
+.tl.done .no{color:#E8A93D}
+.tl .tt{flex:1}
+.tl h3{font-size:.92rem;font-weight:700;letter-spacing:-.01em}
+.tl .en{font-size:.56rem;color:#B8AC92;font-family:Courier New,monospace;letter-spacing:.1em}
+.tl .st{font-size:.62rem;color:#B8AC92}
+.tl.done .st{color:#3D5A50;font-weight:700}
+/* 课页 */
+#lesson{display:none}
+.back{display:inline-block;font-size:.7rem;font-weight:700;color:#7A6E56;background:transparent;border:none;padding:14px 0 4px;font-family:inherit;cursor:pointer}
+.lhead{text-align:center;padding:10px 0 6px}
+.lhead .no{font-size:2.6rem;font-weight:800;color:#E8A93D;font-family:Courier New,monospace;letter-spacing:-.04em}
+.lhead h2{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.lhead .en{font-size:.6rem;color:#B8AC92;font-family:Courier New,monospace;letter-spacing:.14em}
+.sect{background:#FFFDF8;border:1.5px solid #EFE6D4;border-radius:16px;padding:16px 17px;margin-top:12px}
+.sect .lab{font-size:.62rem;font-weight:800;color:#E8A93D;letter-spacing:.22em;margin-bottom:8px}
+.sect .pt{font-size:.85rem;color:#3A3428;margin-bottom:12px}
+.sect .pt:last-child{margin-bottom:0}
+.quote{border-left:3px solid #E8A93D;padding:4px 0 4px 14px;margin-top:12px;font-size:.82rem;color:#6E5F3F;font-style:italic}
+/* 练习 */
+.exbox{background:#F5EDD8;border:1.5px solid #EAD9A8;border-radius:16px;padding:16px 17px;margin-top:12px}
+.exbox h4{font-size:.9rem;font-weight:800}
+.exbox .q{font-size:.74rem;color:#7A6E56;margin:4px 0 10px}
+.exbox input,.exbox textarea{width:100%;font-family:inherit;font-size:16px;background:#FFFDF8;border:1.5px solid #E0D3B8;border-radius:10px;padding:9px 12px;margin-bottom:9px;color:#2A2418;outline:none;line-height:1.7}
+.exbox textarea{min-height:52px;resize:none}
+.exbox input:focus,.exbox textarea:focus{border-color:#E8A93D}
+.exbox .saveb{width:100%;border:none;background:#3D5A50;color:#FFF;font-family:inherit;font-size:.82rem;font-weight:800;border-radius:99px;padding:13px;cursor:pointer;margin-top:3px}
+.exbox .saved{display:none;text-align:center;font-size:.74rem;color:#3D5A50;font-weight:700;margin-top:6px}
+.exbox.done .saved{display:block}
+.exbox .hint{font-size:.64rem;color:#A89468;margin-top:8px;line-height:1.8}
+/* 结业 */
+#grad{display:none;text-align:center;margin-top:30px;padding:34px 22px;background:linear-gradient(135deg,#F5E3BC,#FAF6EE);border:2px solid #E8A93D;border-radius:20px}
+#grad .g1{font-size:.62rem;color:#B89B62;font-family:Courier New,monospace;letter-spacing:.34em}
+#grad p{font-size:1.25rem;font-weight:800;color:#2A2418;margin:10px 0 4px;letter-spacing:.06em}
+#grad .g2{font-size:.72rem;color:#7A6E56}
+.foot{text-align:center;padding:24px 0 0;border-top:1px solid #EFE6D4;margin-top:30px}
+.foot p{font-size:.58rem;color:#A89468;line-height:2.1}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#2A2418;color:#FAF6EE;font-size:.74rem;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (min-width:700px){body{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+ <header class="hero">
+  <div class="sun"></div>
+  <div class="spot">POSITIVE INTERPRETATION · 7 LESSONS</div>
+  <h1>积极<b>解读</b></h1>
+  <div class="sub">同一件事，换一种说法，就是另一种人生</div>
+  <div class="byline">过上正向生活 · 财富美貌健康都属于我</div>
+  <div class="div"></div>
+  <div class="stats">
+   <div class="bdit"><div class="v" id="c1">0</div><div class="k">完成</div></div>
+   <div class="bdit"><div class="v">7</div><div class="k">节课</div></div>
+   <div class="bdit"><div class="v" id="c2">0</div><div class="k">练习</div></div>
+  </div>
+ </header>
+ <div class="toc" id="toc"></div>
+ <div id="grad"><div class="g1">CERTIFICATE · POSITIVE INTERPRETATION</div><p>积极解读 · 结业</p><div class="g2">你已经把解读权拿回自己手里。<br>财富、美貌、健康——都正在属于你。</div></div>
+ <div class="foot"><p>positive. 积极解读 · 七节课 · 练习自动保存<br>课程根基：认知重评 × 积极心理学 × 显化七步第二步</p></div>
+</div>
+<div class="wrap" id="lesson">
+ <button class="back" onclick="goHome()">← 返回课程目录</button>
+ <div class="lhead"><div class="no" id="lno">01</div><h2 id="lt"></h2><div class="en" id="len"></div></div>
+ <div class="sect"><div class="lab">课堂 · KEY POINTS</div><div id="lpts"></div><div class="quote" id="lq"></div></div>
+ <div class="exbox" id="exbox"><h4 id="ext"></h4><div class="q" id="exq"></div><div id="exf"></div><button class="saveb" id="exsave">保存练习 · 点亮本节</button><div class="saved">✓ 已保存 · 本节点亮</div><div class="hint" id="exhint"></div></div>
+</div>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script>
+var KEY='positive_v1';
+var D={};
+try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function $(i){return document.getElementById(i)}
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1500)}
+function doneCount(){var n=0;for(var i=0;i<LESSONS.length;i++){if(D['done'+i])n++}return n}
+function render(){
+ var toc=$('toc');toc.innerHTML='';
+ LESSONS.forEach(function(L,i){
+  var done=!!D['done'+i];
+  var d=document.createElement('div');
+  d.className='tl'+(done?' done':'');
+  d.innerHTML='<span class="no">'+L.no+'</span><div class="tt"><h3>'+L.t+'</h3><div class="en">'+L.en+'</div></div><span class="st">'+(done?'✓ 完成':'第 '+L.no+' 节')+'</span>';
+  d.onclick=function(){openL(i)};
+  toc.appendChild(d);
+ });
+ $('c1').textContent=doneCount();
+ $('c2').textContent=Object.keys(D).filter(function(k){return k.indexOf('f')===0}).length;
+ $('grad').style.display=doneCount()>=LESSONS.length?'block':'none';
+}
+function openL(i){
+ var L=LESSONS[i];
+ $('home').style.display='none';
+ $('lesson').style.display='block';
+ window.scrollTo(0,0);
+ $('lno').textContent=L.no;
+ $('lt').textContent=L.t;
+ $('len').textContent=L.en;
+ $('lpts').innerHTML=L.pts.map(function(p){return '<div class="pt">'+p+'</div>'}).join('');
+ $('lq').textContent='“'+L.quote+'”';
+ var ex=L.ex;
+ $('ext').textContent='练习 · '+ex.t;
+ $('exq').textContent=ex.q;
+ $('exhint').textContent='💡 '+ex.hint;
+ var f='';
+ var fields=ex.fields||[];
+ fields.forEach(function(fv,j){f+='<textarea id="fx'+j+'" placeholder="'+fv+'"></textarea>'});
+ var pairs=ex.pairs||[];
+ pairs.forEach(function(pv,j){f+='<textarea id="fp'+j+'" placeholder="'+pv+'"></textarea>'});
+ var days=ex.k==='days7'?(function(){var s='';for(var d=1;d<=7;d++)s+='<textarea id="fd'+d+'" placeholder="第 '+d+' 天 · 今天我重新解读了——"></textarea>';return s})():'';
+ f+=days;
+ $('exf').innerHTML=f;
+ // 回填
+ var saved=D['ex'+i]||{};
+ Object.keys(saved).forEach(function(k){var el=$(k);if(el)el.value=saved[k]});
+ var exbox=$('exbox');
+ exbox.className='exbox'+(D['done'+i]?' done':'');
+ $('exsave').textContent=D['done'+i]?'更新练习':'保存练习 · 点亮本节';
+ $('exsave').onclick=function(){submit(i)};
+}
+function submit(i){
+ var L=LESSONS[i],ex=L.ex,vals={},filled=0;
+ var fields=ex.fields||[],pairs=ex.pairs||[],days=ex.k==='days7'?7:0;
+ fields.forEach(function(_,j){var el=$('fx'+j);if(el&&el.value.trim()){vals['fx'+j]=el.value.trim();filled++}});
+ pairs.forEach(function(_,j){var el=$('fp'+j);if(el&&el.value.trim()){vals['fp'+j]=el.value.trim();filled++}});
+ for(var d=1;d<=days;d++){var el=$('fd'+d);if(el&&el.value.trim()){vals['fd'+d]=el.value.trim();filled++}}
+ if(filled===0){toast('先写点什么再保存');return}
+ vals.n=filled;
+ D['ex'+i]=vals;D['done'+i]=true;
+ save();
+ $('exbox').className='exbox done';
+ $('exsave').textContent='更新练习';
+ render();
+ toast('✓ 第 '+L.no+' 节完成');
+}
+function goHome(){
+ $('lesson').style.display='none';
+ $('home').style.display='block';
+ render();
+ window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>

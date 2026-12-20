@@ -1,0 +1,12 @@
+{
+  "name": "positive. 积极解读 · 七节课",
+  "short_name": "positive",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#E8A93D",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
